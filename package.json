@@ -1,0 +1,27 @@
+{
+  "name": "twiggy-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Twiggy - AI-powered food ordering platform with Commerce API, Streamable HTTP MCP Server, and Genie Web App",
+  "workspaces": [
+    "server",
+    "web"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,web -c orange,cyan \"npm --workspace server run dev\" \"npm --workspace web run dev\"",
+    "dev:server": "npm --workspace server run dev",
+    "dev:web": "npm --workspace web run dev",
+    "build": "npm --workspace server run build && npm --workspace web run build",
+    "start": "npm --workspace server run start",
+    "db:local": "npm --workspace server run db:local",
+    "db:generate": "npm --workspace server run db:generate",
+    "db:push": "npm --workspace server run db:push",
+    "db:seed": "npm --workspace server run db:seed",
+    "test": "npm --workspace server run test",
+    "eval": "npm --workspace server run eval",
+    "setup:local": "npm --workspace server run db:generate && npm --workspace server run db:push && npm --workspace server run db:seed"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
